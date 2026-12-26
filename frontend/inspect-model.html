@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotionCraft AI - Model Inspector</title>
+  <style>
+    body {
+      background: #10131c;
+      color: #e5e7eb;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    h1 { color: #a78bfa; }
+    pre {
+      background: #1c2230;
+      padding: 20px;
+      border-radius: 12px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <h1>MotionCraft AI – 3D Model Inspector</h1>
+  <p>Inspecting Ch33_nonPBR.glb...</p>
+  <pre id="output">Loading model...</pre>
+
+  <script type="module">
+    import * as THREE from "/node_modules/three/build/three.module.js";
+    import { GLTFLoader } from
+      "/node_modules/three/examples/jsm/loaders/GLTFLoader.js";
+
+    const output = document.getElementById("output");
+
+    const loader = new GLTFLoader();
+
+    loader.load(
+      "/models/Ch33_nonPBR.glb",
+      (gltf) => {
+        const report = [];
+
+        report.push("MODEL LOADED SUCCESSFULLY");
+        report.push("Animations: " + gltf.animations.length);
+        report.push("Scene: " + gltf.scene.name);
+
+        gltf.scene.traverse((object) => {
+          if (object.isSkinnedMesh) {
+            report.push("\nSKINNED MESH: " + object.name);
+            report.push("Bone count: " + object.skeleton.bones.length);
+
+            report.push("\nSKELETON BONES:");
+
+            object.skeleton.bones.forEach((bone, index) => {
+              report.push(
+                `${index + 1}. ${bone.name} | Parent: ${
+                  bone.parent?.name || "None"
+                }`
+              );
+            });
+          }
+        });
+
+        gltf.animations.forEach((clip) => {
+          report.push(
+            `\nAnimation: ${clip.name} | Duration: ${clip.duration}s`
+          );
+        });
+
+        output.textContent = report.join("\n");
+        console.log(report.join("\n"));
+      },
+      undefined,
+      (error) => {
+        output.textContent = "MODEL LOADING FAILED:\n" + error.message;
+        console.error(error);
+      }
+    );
+  </script>
+</body>
+</html>

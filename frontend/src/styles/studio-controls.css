@@ -1,0 +1,7 @@
+.clip-controls{grid-template-columns:minmax(0,1fr);gap:10px}
+.clip-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.clip-controls .speed-control{display:flex;align-items:center;gap:7px;margin-left:auto;color:#9ba4b8;font-size:10px}
+.clip-controls select{padding:7px 9px;border:1px solid #403753;border-radius:7px;background:#171c29;color:#e2d9fa;font-size:10px}
+.clip-controls>label:last-child{display:flex;align-items:center;gap:9px;color:#9ba4b8;font-size:10px}
+.clip-controls input{flex:1;min-width:30px;accent-color:#a98cff}
+@media(max-width:620px){.clip-buttons{display:grid;grid-template-columns:1fr 1fr}.clip-controls .speed-control{margin-left:0}}

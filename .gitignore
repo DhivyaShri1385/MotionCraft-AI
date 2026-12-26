@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+backend/venv/
+backend/.venv/
+backend/.task-temp/
+.venv/
+venv/
+
+# Local tool and runtime data
+.runtime-logs/
+.cache/
+*.log
+
+# Node
+node_modules/
+frontend/dist/
+
+# Generated application data
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/exports/*
+!backend/exports/.gitkeep
+
+# Local secrets and machine-specific settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets/
+credentials/
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
